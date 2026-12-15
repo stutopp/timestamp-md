@@ -1,0 +1,62 @@
+{
+    "name": "timestamp-md",
+    "displayName": "Timestamped Markdown Log",
+    "publisher": "Stu Topp",
+    "version": "0.2.1",
+    "engines": {
+        "vscode": "^1.80.0"
+    },
+    "main": "./extension.js",
+    "contributes": {
+        "languages": [
+            {
+                "id": "timestamp-md",
+                "aliases": [
+                    "Timestamped Markdown",
+                    "Timestamped Markdown Log"
+                ],
+                "extensions": [
+                    ".tmd"
+                ]
+            }
+        ],
+        "grammars": [
+            {
+                "language": "timestamp-md",
+                "scopeName": "text.html.timestamp-md",
+                "path": "./syntaxes/markdown-proxy.tmLanguage.json"
+            }
+        ],
+        "configurationDefaults": {
+            "[timestamp-md]": {
+                "editor.wordWrap": "on",
+                "editor.wrappingIndent": "indent",
+                "editor.tabSize": 22,
+                "editor.insertSpaces": true,
+                "editor.detectIndentation": false
+            }
+        },
+        "commands": [
+            {
+                "command": "timestamp-md.insertSnippet",
+                "title": "Insert Timestamp"
+            },
+            {
+                "command": "timestamp-md.smartTab",
+                "title": "Smart Tab Indent"
+            }
+        ],
+        "keybindings": [
+            {
+                "command": "timestamp-md.insertSnippet",
+                "key": "ctrl+k t",
+                "when": "editorTextFocus && !editorReadonly && editorLangId == timestamp-md"
+            },
+            {
+                "command": "timestamp-md.smartTab",
+                "key": "tab",
+                "when": "editorTextFocus && !editorReadonly && !suggestWidgetVisible && !inSnippetMode && editorLangId == timestamp-md"
+            }
+        ]
+    }
+}

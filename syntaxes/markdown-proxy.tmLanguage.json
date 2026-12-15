@@ -1,0 +1,37 @@
+{
+    "scopeName": "text.html.timestamp-md",
+    "patterns": [
+        {
+            "begin": "^(\\d{4}-\\d{2}-\\d{2})\\s+(\\d{2}:\\d{2}:\\d{2})(?:\\s+(-))?\\s*",
+            "beginCaptures": {
+                "1": {
+                    "name": "constant.numeric.date.timestamp-md"
+                },
+                "2": {
+                    "name": "constant.numeric.time.timestamp-md"
+                },
+                "3": {
+                    "name": "punctuation.separator.timestamp-md"
+                }
+            },
+            "end": "$",
+            "patterns": [
+                {
+                    "include": "text.html.markdown#inline"
+                }
+            ]
+        },
+        {
+            "begin": "^(?:\\t| {4,})(?!\\s*(?:[-*+]|\\d+\\.)\\s)",
+            "end": "$",
+            "patterns": [
+                {
+                    "include": "text.html.markdown#inline"
+                }
+            ]
+        },
+        {
+            "include": "text.html.markdown"
+        }
+    ]
+}
