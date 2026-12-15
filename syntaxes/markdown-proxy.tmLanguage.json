@@ -22,6 +22,20 @@
             ]
         },
         {
+            "begin": "^(\\s*>\\s?)",
+            "beginCaptures": {
+                "1": {
+                    "name": "punctuation.definition.quote.begin.markdown"
+                }
+            },
+            "end": "$",
+            "patterns": [
+                {
+                    "include": "text.html.markdown#inline"
+                }
+            ]
+        },
+        {
             "begin": "^(?:\\t| {4,})(?!\\s*(?:[-*+]|\\d+\\.)\\s)",
             "end": "$",
             "patterns": [

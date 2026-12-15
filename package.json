@@ -2,7 +2,7 @@
     "name": "timestamp-md",
     "displayName": "Timestamped Markdown Log",
     "publisher": "Stu Topp",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "engines": {
         "vscode": "^1.80.0"
     },
